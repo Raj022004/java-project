@@ -1,0 +1,189 @@
+Exercise 1: Linux Command Line and File System (60 minutes)
+1. Create a directory named LinuxLab in your home directory. Inside it, create the following directory structure:
+College/Students, College/Faculty, and College/Labs/Linux.
+pgcp-ac@dac:~$ cd LinuxLab
+pgcp-ac@dac:~/LinuxLab$ mkdir College
+pgcp-ac@dac:~/LinuxLab$ cd College
+pgcp-ac@dac:~/LinuxLab/College$ mkdir Students
+pgcp-ac@dac:~/LinuxLab/College$ mkdir Faculty
+pgcp-ac@dac:~/LinuxLab/College$ mkdir Labs
+pgcp-ac@dac:~/LinuxLab/College$ cd Labs
+pgcp-ac@dac:~/LinuxLab/College/Labs$ mkdir Linux
+pgcp-ac@dac:~/LinuxLab/College/Labs$ cd ..
+pgcp-ac@dac:~/LinuxLab/College$ cd ..
+pgcp-ac@dac:~/LinuxLab$ cd ..
+pgcp-ac@dac:~$ ls
+
+2. Create at least three text files in Students and two text files in Linux. Use touch and a text editor (vi or nano) to
+add sample content.
+
+pgcp-ac@dac:~/LinuxLab/College$ cd Students
+pgcp-ac@dac:~/LinuxLab/College/Students$ touch a.txt
+pgcp-ac@dac:~/LinuxLab/College/Students$ touch b.txt
+pgcp-ac@dac:~/LinuxLab/College/Students$ touch c.txt
+pgcp-ac@dac:~/LinuxLab/College/Students$ cd ..
+pgcp-ac@dac:~/LinuxLab/College$ cd Linux
+pgcp-ac@dac:~/LinuxLab/College$ cd Labs
+pgcp-ac@dac:~/LinuxLab/College/Labs$ cd Linux
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ nano test1.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ ls
+test1.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ nano test2.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ ls
+test1.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ nano test2.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ nano test2.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ ls
+test1.txt  test2.txt
+
+3. Display the current directory, list all files including hidden files, and display a detailed, human-readable listing.
+
+pgcp-ac@dac:~$ ls -a -l
+
+4. Copy one file from Students to Linux. Rename the copied file and move it to Faculty. Verify each operation.
+
+pgcp-ac@dac:~/LinuxLab/College/Students$ cp c.txt ../Labs/Linux/
+pgcp-ac@dac:~/LinuxLab/College/Students$ cd ..
+pgcp-ac@dac:~/LinuxLab/College$ cd Labs/Linux
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ ls
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ mv c.txt faculty1.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ ls
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ mv faculty1.txt ../../Faculty
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ cd ../../
+pgcp-ac@dac:~/LinuxLab/College$ cd Faculty
+pgcp-ac@dac:~/LinuxLab/College/Faculty$ ls
+
+5. Create a hidden file named .labnotes in Linux. Display it along with normal files.
+
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ touch .labnotes.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ ls -a
+
+6. Display the first five lines and last three lines of one text file. Also display its complete contents.
+
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ head -5 test1.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ tail -3 test1.txt
+
+7. Use stat and file to display the properties and file type of one file. Display the total size of the LinuxLab directory.
+
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ stat test1.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ file test1.txt
+pgcp-ac@dac:~$ ls -lh LinuxLab
+pgcp-ac@dac:~/LinuxLab/College/Students$ du -sh ~/LinuxLab
+
+
+8. Append two lines to an existing file without deleting its current contents. Count the number of lines in that file.
+
+pgcp-ac@dac:~/LinuxLab/College/Students$ echo "def" >> a.txt
+pgcp-ac@dac:~/LinuxLab/College/Students$ cat a.txt
+abc
+def
+pgcp-ac@dac:~/LinuxLab/College/Students$ wc -l b.txt
+
+
+Exercise 2: Redirection, Pipes, grep, Regular Expressions and sed (60 minutes)
+1. Create a file named access.log containing at least 15 entries. Include INFO, WARNING and ERROR
+messages, with a mixture of uppercase and lowercase text.
+
+gcp-ac@dac:~/LinuxLab/College$ touch access.log
+pgcp-ac@dac:~/LinuxLab/College$ vi access.log
+
+2. Display only ERROR entries, ignoring case. Display matching line numbers and count the number of matching
+lines.
+
+pgcp-ac@dac:~/LinuxLab/College$ grep "ERROR" access.log
+pgcp-ac@dac:~/LinuxLab/College$ grep -i "ERROR" access.log
+pgcp-ac@dac:~/LinuxLab/College$ grep -n -i "ERROR" access.log
+pgcp-ac@dac:~/LinuxLab/College$ grep -c -i "ERROR" access.log
+
+3. Display all lines that do not contain the word DEBUG. Save the result in clean.log.
+
+pgcp-ac@dac:~/LinuxLab/College$ grep -v "DEBUG" access.log
+pgcp-ac@dac:~/LinuxLab/College$ grep -v "DEBUG" access.log > clean.log
+
+4. Use a regular expression to display lines that begin with a date in YYYY-MM-DD format. Also display lines that
+end with the word SUCCESS.
+
+pgcp-ac@dac:~/LinuxLab/College/Students$ grep -E "^[0-9]{4}-[0-9]{2}-[0-9]{2}" b.txt
+pgcp-ac@dac:~/LinuxLab/College/Students$ grep "SUCCESS$" b.txt
+apple bat SUCCESS
+pgcp-ac@dac:~/LinuxLab/College/Students$ grep -i "success$" b.txt
+hsdvcf hvgdfbv gsdf  sdgf success
+apple bat SUCCESS
+pgcp-ac@dac:~/LinuxLab/College$ grep -E "^[0-9]{4}-[0-9]{2}-[0-9]{2}" access.log
+
+5. Create a file named students.txt containing at least six records in the format RollNo:Name:Marks. Include one duplicate record and records with different marks.
+6. Use cut to display only the names. Sort the records by marks numerically, remove duplicate records, and count
+
+pgcp-ac@dac:~/LinuxLab/College/Students$ cut -d ',' -f  2 students.txt
+pgcp-ac@dac:~/LinuxLab/College/Students$ cut -d ',' -f 3 students.txt | sort
+
+the total number of records.
+7. Use sed to replace a selected name with another name. Use sed to display only the first three lines without
+modifying the original file.
+8. Demonstrate output redirection, append redirection, error redirection, and a pipe by saving suitable command
+outputs into separate files.
+
+Exercise 3: Users, Groups, Permissions and ACL (60 minutes)
+
+1. Create a group named labteam and a test user named labuser with a home directory. Set a password and
+verify the user&#39;s UID, GID and group membership.
+
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ sudo groupadd labteam
+[sudo] password for pgcp-ac: 
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ sudo useradd -m labuser
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ sudo passwd labuser
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ id labuser
+uid=1003(labuser) gid=1005(labuser) groups=1005(labuser)
+
+2. Create a file named shared.txt. Set permissions so that the owner has read and write permissions, while group
+and others have read-only permissions. Verify using ls -l.
+
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ touch shared.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ chmod u+r+w shared.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ chmod g-w shared.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ ls -l shared.txt
+
+3. Create a shell script named runme.sh. Set permissions so that the owner can read, write and execute it, while
+group and others can read and execute it. Execute the script.
+
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ touch runme.sh
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ chmod u+r+w+x runme.sh
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ ls -l runme.sh
+
+4. Change the group ownership of shared.txt to labteam. Verify the ownership.
+
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ sudo chgrp labteam shared.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ ls -l shared.txt
+
+5. Using ACL, grant labuser read and write permissions on a file while keeping the normal owner and group
+permissions unchanged. Verify using getfacl.
+6. Remove the ACL entry for labuser and verify the updated ACL.
+
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ setfacl -m u:labuser:rw shared.txt
+pgcp-ac@dac:~/LinuxLab/College/Labs/Linux$ setfacl -x u:labuser shared.txt
+
+7. Create a directory with a default ACL for labuser. Create a new file inside it and verify that the ACL is inherited.
+
+8. Demonstrate the effect of directory execute permission by allowing labuser to access a known file without
+allowing the user to list the directory contents.
+
+Exercise 5: Bash Scripting – Input, Arguments, Decisions and Arithmetic (60 minutes)
+1. Write hello.sh to display a welcome message containing the user&#39;s name. Accept the name using read.
+
+pgcp-ac@dac:~/LinuxLab/College/Labs$ vi hello.sh
+pgcp-ac@dac:~/LinuxLab/College/Labs$ bash hello.sh
+Welcome to Linux...greeting by user1
+
+2. Write sum.sh to accept two integers as command-line arguments and display their sum, difference, product,
+quotient and remainder. Handle division by zero.
+
+
+3. Write grade.sh to accept marks and display the grade using the following scale: A (90–100), B (80–89), C
+(70–79), D (60–69), F (below 60). Reject marks outside 0–100.
+
+4. Write even_odd.sh to accept an integer as a command-line argument and report whether it is even or odd.
+5. Write calculator.sh as a menu-driven calculator using case. Support addition, subtraction, multiplication and division.
+6. Write factorial.sh to accept a positive integer and calculate its factorial using a loop.
+7. Write table.sh to accept a number and display its multiplication table from 1 to 10.
+8. Make all scripts executable and demonstrate their execution.
+
